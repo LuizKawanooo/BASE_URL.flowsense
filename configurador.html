@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSense - Configurador de URLs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0D6EFD, #0B5ED7);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #0D6EFD;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0D6EFD;
+        }
+        
+        .card h2 {
+            color: #0D6EFD;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card h2 span {
+            background: #0D6EFD;
+            color: white;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #0D6EFD;
+        }
+        
+        input::placeholder {
+            color: #adb5bd;
+        }
+        
+        .btn {
+            background: #0D6EFD;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #0B5ED7;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .code-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 15px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #218838;
+        }
+        
+        .url-example {
+            background: #e9ecef;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #495057;
+            margin-top: 10px;
+        }
+        
+        .url-example code {
+            background: #dee2e6;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        .footer a {
+            color: #0D6EFD;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FlowSense Config</h1>
+        <div class="subtitle">Configure as URLs do seu app Android</div>
+        
+        <!-- Card Backend -->
+        <div class="card">
+            <h2><span>1</span> Backend (API)</h2>
+            <div class="input-group">
+                <label>🌐 URL do ngrok (Backend)</label>
+                <input type="url" id="backendUrl" placeholder="https://seu-backend.ngrok-free.app" 
+                       value="https://ac41-2804-14d-32a7-83a2-2475-32d5-7e03-2793.ngrok-free.app">
+                <div class="url-example">
+                    Exemplo: <code>https://abc123.ngrok-free.app</code>
+                </div>
+            </div>
+            <button class="btn" onclick="generateBackendCode()">Gerar Código do Backend</button>
+        </div>
+        
+        <!-- Card Arduino -->
+        <div class="card">
+            <h2><span>2</span> Arduino (ESP32)</h2>
+            <div class="input-group">
+                <label>🔌 URL do ngrok (Arduino) - Futuro</label>
+                <input type="url" id="arduinoUrl" placeholder="https://seu-arduino.ngrok-free.app">
+                <div class="url-example">
+                    Em breve: quando você expor o Arduino com ngrok
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="generateArduinoCode()">Gerar Código do Arduino</button>
+        </div>
+        
+        <!-- Área de código gerado -->
+        <div id="codeArea" style="display: none;">
+            <h3 style="margin-bottom: 10px; color: #0D6EFD;">📋 Código Gerado</h3>
+            <div class="code-box" id="codeBox">// Código aparecerá aqui</div>
+            <button class="copy-btn" onclick="copyCode()">📋 Copiar Código</button>
+            <button class="btn-secondary" style="width: auto; padding: 8px 15px;" onclick="hideCode()">Fechar</button>
+        </div>
+        
+        <!-- Status message -->
+        <div id="status" class="status"></div>
+        
+        <div class="footer">
+            <p>Feito para o FlowSense App • <a href="#" onclick="resetForm()">Resetar</a></p>
+        </div>
+    </div>
+
+    <script>
+        function generateBackendCode() {
+            const backendUrl = document.getElementById('backendUrl').value.trim();
+            
+            if (!backendUrl) {
+                showStatus('Por favor, insira a URL do backend', 'error');
+                return;
+            }
+            
+            // Validar URL
+            if (!backendUrl.startsWith('http')) {
+                showStatus('URL deve começar com http:// ou https://', 'error');
+                return;
+            }
+            
+            // Garantir que termine com /
+            let formattedUrl = backendUrl;
+            if (!formattedUrl.endsWith('/')) {
+                formattedUrl += '/';
+            }
+            
+            // Gerar código para AuthApiClient.java
+            const code = `// =============================================
+// AuthApiClient.java - URL do Backend
+// =============================================
+
+public class AuthApiClient {
+    private static final String BASE_URL = "${formattedUrl}";
+    
+    // ... resto do código permanece igual
+}
+
+// Para copiar para seu projeto:
+// 1. Abra AuthApiClient.java
+// 2. Substitua a linha do BASE_URL
+// 3. Antes: private static final String BASE_URL = "http://...";
+// 4. Depois: private static final String BASE_URL = "${formattedUrl}";
+
+// URL configurada: ${formattedUrl}`;
+            
+            document.getElementById('codeBox').textContent = code;
+            document.getElementById('codeArea').style.display = 'block';
+            showStatus('Código gerado com sucesso!', 'success');
+        }
+        
+        function generateArduinoCode() {
+            const arduinoUrl = document.getElementById('arduinoUrl').value.trim();
+            
+            if (!arduinoUrl) {
+                showStatus('URL do Arduino vazia. Isso é normal se você ainda não expôs o Arduino.', 'error');
+                return;
+            }
+            
+            // Validar URL
+            if (!arduinoUrl.startsWith('http')) {
+                showStatus('URL deve começar com http:// ou https://', 'error');
+                return;
+            }
+            
+            // Garantir que termine com /
+            let formattedUrl = arduinoUrl;
+            if (!formattedUrl.endsWith('/')) {
+                formattedUrl += '/';
+            }
+            
+            // Gerar código para ArduinoApi.java
+            const code = `// =============================================
+// ArduinoApi.java - Interface para o ESP32
+// =============================================
+
+public interface ArduinoApi {
+    @GET("/flow")
+    Call<FlowData> getFlowData();
+    
+    @GET("/status")
+    Call<StatusResponse> getStatus();
+}
+
+// =============================================
+// ApiClientArduino.java - Cliente para o Arduino
+// =============================================
+
+public class ApiClientArduino {
+    private static final String BASE_URL = "${formattedUrl}";
+    
+    private static Retrofit retrofit = null;
+    
+    public static Retrofit getClient() {
+        if (retrofit == null) {
+            OkHttpClient client = new OkHttpClient.Builder()
+                    .addInterceptor(new Interceptor() {
+                        @Override
+                        public Response intercept(Chain chain) throws IOException {
+                            Request request = chain.request().newBuilder()
+                                    .header("ngrok-skip-browser-warning", "true")
+                                    .build();
+                            return chain.proceed(request);
+                        }
+                    })
+                    .build();
+            
+            retrofit = new Retrofit.Builder()
+                    .baseUrl(BASE_URL)
+                    .client(client)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build();
+        }
+        return retrofit;
+    }
+    
+    public static ArduinoApi getArduinoApi() {
+        return getClient().create(ArduinoApi.class);
+    }
+}
+
+// URL configurada: ${formattedUrl}`;
+            
+            document.getElementById('codeBox').textContent = code;
+            document.getElementById('codeArea').style.display = 'block';
+            showStatus('Código do Arduino gerado!', 'success');
+        }
+        
+        function copyCode() {
+            const codeBox = document.getElementById('codeBox');
+            const textArea = document.createElement('textarea');
+            textArea.value = codeBox.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            showStatus('Código copiado para a área de transferência!', 'success');
+        }
+        
+        function hideCode() {
+            document.getElementById('codeArea').style.display = 'none';
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function resetForm() {
+            document.getElementById('backendUrl').value = 'https://ac41-2804-14d-32a7-83a2-2475-32d5-7e03-2793.ngrok-free.app';
+            document.getElementById('arduinoUrl').value = '';
+            document.getElementById('codeArea').style.display = 'none';
+            showStatus('Formulário resetado!', 'success');
+        }
+        
+        // Inicializar com a URL atual do ngrok
+        window.onload = function() {
+            // A URL já está preenchida no input
+        };
+    </script>
+</body>
+</html>
